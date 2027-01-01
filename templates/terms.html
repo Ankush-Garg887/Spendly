@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — Spendly{% endblock %}
+
+{% block head %}
+<style>
+  .terms-page { padding: 3rem 2rem 4rem; }
+  .terms-container { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 3rem; }
+  .terms-header { max-width: 1080px; margin: 0 auto 2.5rem; }
+  .terms-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .terms-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); color: var(--ink); margin-bottom: 0.5rem; }
+  .terms-subtitle { color: var(--ink-muted); font-size: 1rem; max-width: 640px; margin-bottom: 1rem; }
+  .terms-updated { font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 1rem; }
+  .terms-intro { color: var(--ink-soft); line-height: 1.75; max-width: 720px; }
+
+  .toc { position: sticky; top: 80px; align-self: start; }
+  .toc-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.75rem; }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .toc-list a { font-size: 0.875rem; color: var(--ink-muted); display: block; padding: 0.3rem 0.6rem; border-left: 2px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+  .toc-list a:hover { color: var(--ink); background: var(--paper-warm); }
+  .toc-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; background: var(--accent-light); }
+
+  .terms-content { background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2.5rem; }
+  .terms-content section { margin-bottom: 2.5rem; scroll-margin-top: 90px; }
+  .terms-content h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.75rem; }
+  .terms-content p { color: var(--ink-soft); line-height: 1.75; margin-bottom: 0.85rem; }
+  .terms-content ul { margin: 0.5rem 0 1rem 1.25rem; color: var(--ink-soft); }
+  .terms-content li { margin-bottom: 0.4rem; line-height: 1.7; }
+
+  .back-to-top { position: fixed; bottom: 2rem; right: 2rem; background: var(--ink); color: var(--paper); border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .back-to-top.show { display: flex; }
+
+  .progress-bar { position: fixed; top: 60px; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 101; transition: width 0.1s; }
+
+  @media (max-width: 900px) {
+    .terms-container { grid-template-columns: 1fr; }
+    .toc { position: static; background: var(--paper-warm); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem; }
+    .toc details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="progress-bar" id="progress"></div>
+
+<div class="terms-page">
+  <header class="terms-header">
+    <div class="terms-label">Legal</div>
+    <h1 class="terms-title">Terms and Conditions</h1>
+    <p class="terms-subtitle">These terms govern your use of Spendly, an expense-tracking and personal finance management application.</p>
+    <div class="terms-updated">Last updated: April 2026</div>
+    <p class="terms-intro">
+      By accessing or using Spendly, you agree to be bound by these Terms and Conditions.
+      If you do not agree, please do not use the application. These terms are a practical
+      starting point and should be reviewed by a qualified legal professional before publication.
+    </p>
+  </header>
+
+  <div class="terms-container">
+    <aside class="toc">
+      <details open>
+        <summary class="toc-title" style="list-style:none;">Table of Contents</summary>
+        <ul class="toc-list" id="toc">
+          <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+          <li><a href="#about">2. About Spendly</a></li>
+          <li><a href="#eligibility">3. Eligibility and User Accounts</a></li>
+          <li><a href="#services">4. Description of Services</a></li>
+          <li><a href="#acceptable">5. Acceptable Use Policy</a></li>
+          <li><a href="#userdata">6. User Data and Responsibilities</a></li>
+          <li><a href="#financial">7. Financial Disclaimer</a></li>
+          <li><a href="#privacy">8. Data Privacy</a></li>
+          <li><a href="#ip">9. Intellectual Property</a></li>
+          <li><a href="#availability">10. Service Availability</a></li>
+          <li><a href="#liability">11. Limitation of Liability</a></li>
+          <li><a href="#termination">12. Suspension and Termination</a></li>
+          <li><a href="#changes">13. Changes to These Terms</a></li>
+          <li><a href="#law">14. Governing Law and Jurisdiction</a></li>
+          <li><a href="#contact">15. Contact Information</a></li>
+          <li><a href="#severability">16. Severability</a></li>
+          <li><a href="#entire">17. Entire Agreement</a></li>
+        </ul>
+      </details>
+    </aside>
+
+    <article class="terms-content">
+      <section id="acceptance">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing or using Spendly, you agree to these Terms and Conditions. If you do not agree, do not use the application.</p>
+      </section>
+      <section id="about">
+        <h2>2. About Spendly</h2>
+        <p>Spendly is an expense-tracking and personal finance management application. It helps you record, organise and review your expenses.</p>
+      </section>
+      <section id="eligibility">
+        <h2>3. Eligibility and User Accounts</h2>
+        <p>You are responsible for your account credentials and for providing accurate information. Keep your credentials secure and notify us of unauthorised access.</p>
+      </section>
+      <section id="services">
+        <h2>4. Description of Services</h2>
+        <p>Services include expense tracking, recording and organising transactions, and viewing summaries. Only features actually implemented are covered.</p>
+      </section>
+      <section id="acceptable">
+        <h2>5. Acceptable Use Policy</h2>
+        <ul>
+          <li>No unlawful usage.</li>
+          <li>No unauthorised access.</li>
+          <li>No attempts to disrupt functionality.</li>
+          <li>No reverse engineering or exploitation where prohibited.</li>
+          <li>No fraudulent activities.</li>
+        </ul>
+      </section>
+      <section id="userdata">
+        <h2>6. User Data and Responsibilities</h2>
+        <p>You are responsible for the accuracy of information you enter. Maintain your own backups of important records. Do not enter another person's information without authorisation.</p>
+      </section>
+      <section id="financial">
+        <h2>7. Financial Disclaimer</h2>
+        <p>Spendly is a financial record-keeping tool. It is not a bank, financial institution, investment adviser or tax adviser. Information displayed is not professional financial advice. You remain responsible for your financial decisions.</p>
+      </section>
+      <section id="privacy">
+        <h2>8. Data Privacy</h2>
+        <p>Personal information is handled according to the Privacy Policy. No unsupported claims about encryption or third-party sharing are made here.</p>
+      </section>
+      <section id="ip">
+        <h2>9. Intellectual Property</h2>
+        <p>The application design, branding, source code and original content belong to Spendly. Unauthorised copying or redistribution is prohibited.</p>
+      </section>
+      <section id="availability">
+        <h2>10. Service Availability</h2>
+        <p>Maintenance, updates and possible interruptions may occur. No guarantee of uninterrupted availability is provided.</p>
+      </section>
+      <section id="liability">
+        <h2>11. Limitation of Liability</h2>
+        <p>Reasonable limitations apply concerning data loss, service interruptions and indirect damages, subject to applicable law and mandatory consumer protections.</p>
+      </section>
+      <section id="termination">
+        <h2>12. Suspension and Termination</h2>
+        <p>Access may be restricted or terminated under certain circumstances. Handling of associated data follows application functionality and applicable privacy obligations.</p>
+      </section>
+      <section id="changes">
+        <h2>13. Changes to These Terms</h2>
+        <p>Updated terms will be published with a revised last-updated date.</p>
+      </section>
+      <section id="law">
+        <h2>14. Governing Law and Jurisdiction</h2>
+        <p>These terms are governed by Indian law. Specific court or jurisdiction details are not specified; rights under applicable Indian law are preserved. (Requires review by a qualified Indian legal professional.)</p>
+      </section>
+      <section id="contact">
+        <h2>15. Contact Information</h2>
+        <p>Contact email: <em>[placeholder — to be confirmed by owner]</em></p>
+      </section>
+      <section id="severability">
+        <h2>16. Severability</h2>
+        <p>Invalid provisions do not automatically invalidate the remaining terms.</p>
+      </section>
+      <section id="entire">
+        <h2>17. Entire Agreement</h2>
+        <p>These terms constitute the agreement governing use of the application, subject to applicable law.</p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  const links = document.querySelectorAll('#toc a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  const progress = document.getElementById('progress');
+  const btn = document.getElementById('backToTop');
+
+  function update() {
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    btn.classList.toggle('show', y > 300);
+    let active = sections[0];
+    for (const s of sections) {
+      if (s && s.getBoundingClientRect().top <= 120) active = s;
+    }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + (active && active.id)));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  links.forEach(l => l.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(l.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+})();
+</script>
+{% endblock %}

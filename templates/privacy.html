@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block head %}
+<style>
+  .privacy-page { padding: 3rem 2rem 4rem; }
+  .privacy-container { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 3rem; }
+  .privacy-header { max-width: 1080px; margin: 0 auto 2.5rem; }
+  .privacy-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .privacy-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); color: var(--ink); margin-bottom: 0.5rem; }
+  .privacy-subtitle { color: var(--ink-muted); font-size: 1rem; max-width: 640px; margin-bottom: 1rem; }
+  .privacy-updated { font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 1rem; }
+  .privacy-intro { color: var(--ink-soft); line-height: 1.75; max-width: 720px; }
+
+  .highlights { max-width: 1080px; margin: 0 auto 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .highlight-card { background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+  .highlight-title { font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.35rem; }
+  .highlight-body { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .toc { position: sticky; top: 80px; align-self: start; }
+  .toc-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.75rem; }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .toc-list a { font-size: 0.875rem; color: var(--ink-muted); display: block; padding: 0.3rem 0.6rem; border-left: 2px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+  .toc-list a:hover { color: var(--ink); background: var(--paper-warm); }
+  .toc-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; background: var(--accent-light); }
+
+  .privacy-content { background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2.5rem; }
+  .privacy-content section { margin-bottom: 2.5rem; scroll-margin-top: 90px; }
+  .privacy-content h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.75rem; }
+  .privacy-content p { color: var(--ink-soft); line-height: 1.75; margin-bottom: 0.85rem; }
+  .privacy-content ul { margin: 0.5rem 0 1rem 1.25rem; color: var(--ink-soft); }
+  .privacy-content li { margin-bottom: 0.4rem; line-height: 1.7; }
+  .note { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--ink-soft); margin: 1rem 0; }
+
+  .back-to-top { position: fixed; bottom: 2rem; right: 2rem; background: var(--ink); color: var(--paper); border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .back-to-top.show { display: flex; }
+
+  .progress-bar { position: fixed; top: 60px; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 101; transition: width 0.1s; }
+
+  @media (max-width: 900px) {
+    .privacy-container { grid-template-columns: 1fr; }
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .toc { position: static; background: var(--paper-warm); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem; }
+    .toc details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  }
+  @media (max-width: 600px) {
+    .highlights { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="progress-bar" id="progress"></div>
+
+<div class="privacy-page">
+  <header class="privacy-header">
+    <div class="privacy-label">Privacy</div>
+    <h1 class="privacy-title">Privacy Policy</h1>
+    <p class="privacy-subtitle">Your financial information deserves transparency and care.</p>
+    <div class="privacy-updated">Last updated: April 2026</div>
+    <p class="privacy-intro">
+      This Privacy Policy describes how Spendly collects, uses, stores and protects your information.
+      Spendly is an expense-tracking and personal finance management application. This policy is a
+      practical starting point and should be reviewed by a qualified legal professional before publication.
+    </p>
+  </header>
+
+  <div class="highlights">
+    <div class="highlight-card">
+      <div class="highlight-title">Data Transparency</div>
+      <div class="highlight-body">We explain what information is collected and why.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-title">Secure Data Handling</div>
+      <div class="highlight-body">Credentials and data are stored per the application's configuration.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-title">User Privacy Rights</div>
+      <div class="highlight-body">You can request access, correction or deletion of your data.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-title">Data Control</div>
+      <div class="highlight-body">You control the information you enter into Spendly.</div>
+    </div>
+  </div>
+
+  <div class="privacy-container">
+    <aside class="toc">
+      <details open>
+        <summary class="toc-title" style="list-style:none;">Table of Contents</summary>
+        <ul class="toc-list" id="toc">
+          <li><a href="#intro">1. Introduction</a></li>
+          <li><a href="#collect">2. Information We Collect</a></li>
+          <li><a href="#use">3. How We Use Your Information</a></li>
+          <li><a href="#storage">4. Data Storage and Security</a></li>
+          <li><a href="#sharing">5. Sharing and Disclosure</a></li>
+          <li><a href="#cookies">6. Cookies and Tracking</a></li>
+          <li><a href="#retention">7. Data Retention and Deletion</a></li>
+          <li><a href="#rights">8. Your Privacy Rights</a></li>
+          <li><a href="#links">9. Third-Party Links</a></li>
+          <li><a href="#children">10. Children's Privacy</a></li>
+          <li><a href="#changes">11. Changes to This Policy</a></li>
+          <li><a href="#contact">12. Contact Us</a></li>
+        </ul>
+      </details>
+    </aside>
+
+    <article class="privacy-content">
+      <section id="intro">
+        <h2>1. Introduction</h2>
+        <p>Spendly is an expense-tracking and personal finance management application. This Privacy Policy explains how your information is collected, used, stored and protected when you use Spendly.</p>
+      </section>
+      <section id="collect">
+        <h2>2. Information We Collect</h2>
+        <p>Based on the application's forms and features, Spendly may collect:</p>
+        <ul>
+          <li>Account information: full name, email address, password (as entered during registration).</li>
+          <li>Financial information: income, expenses, categories, transaction descriptions and dates (as entered by you).</li>
+          <li>Technical information: IP address, browser and device details may be recorded in server logs.</li>
+        </ul>
+        <p class="note">Note: The database schema is not yet finalised. Confirm exact fields before publishing.</p>
+      </section>
+      <section id="use">
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+          <li>To create and manage user accounts.</li>
+          <li>To provide expense-tracking functionality.</li>
+          <li>To display financial summaries and analytics.</li>
+          <li>To maintain application security.</li>
+          <li>To troubleshoot technical issues.</li>
+          <li>To respond to user queries.</li>
+        </ul>
+      </section>
+      <section id="storage">
+        <h2>4. Data Storage and Security</h2>
+        <p>User information is stored in the application's database (SQLite in the current configuration). Authentication credentials are handled as submitted by the forms; password hashing and other protections are not confirmed in the current codebase and must be verified before production use.</p>
+        <p class="note">No encryption, secure deletion or backup guarantees are claimed beyond what is implemented.</p>
+      </section>
+      <section id="sharing">
+        <h2>5. Sharing and Disclosure of Information</h2>
+        <p>Spendly does not integrate with third-party service providers based on the current codebase. Information may be disclosed to legal authorities when required by law. Hosting and database providers, if any, should be listed here once confirmed.</p>
+      </section>
+      <section id="cookies">
+        <h2>6. Cookies and Tracking Technologies</h2>
+        <p>The application uses Flask sessions for authentication state. No analytics or third-party tracking scripts are present in the current codebase. This should be re-verified before publication.</p>
+      </section>
+      <section id="retention">
+        <h2>7. Data Retention and Deletion</h2>
+        <p>Retention periods are not defined in the current implementation. Account deletion and individual record deletion features are not confirmed; capabilities should be described accurately once implemented.</p>
+      </section>
+      <section id="rights">
+        <h2>8. Your Privacy Rights</h2>
+        <p>You may request access to your personal information, request correction of inaccurate information, and raise privacy-related concerns. Deletion requests will be handled in line with actual application capabilities and applicable law.</p>
+      </section>
+      <section id="links">
+        <h2>9. Third-Party Links</h2>
+        <p>External websites linked from Spendly may have their own privacy practices. Spendly is not responsible for their content or policies.</p>
+      </section>
+      <section id="children">
+        <h2>10. Children's Privacy</h2>
+        <p>Spendly is not specifically designed for children. No age restriction is defined in the current implementation; this should be confirmed by the owner before publication.</p>
+      </section>
+      <section id="changes">
+        <h2>11. Changes to This Privacy Policy</h2>
+        <p>This policy may be updated from time to time. The Last Updated date at the top will reflect the latest revision. Material changes will be communicated through available application channels.</p>
+      </section>
+      <section id="contact">
+        <h2>12. Contact Us</h2>
+        <p>For privacy-related questions, contact: <em>[Your Contact Email]</em></p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  const links = document.querySelectorAll('#toc a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  const progress = document.getElementById('progress');
+  const btn = document.getElementById('backToTop');
+
+  function update() {
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    btn.classList.toggle('show', y > 300);
+    let active = sections[0];
+    for (const s of sections) {
+      if (s && s.getBoundingClientRect().top <= 120) active = s;
+    }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + (active && active.id)));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  links.forEach(l => l.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(l.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+})();
+</script>
+{% endblock %}
